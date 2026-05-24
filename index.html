@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Todo App</title>
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <!-- Header Section -->
+        <div class="bg-blue-600 px-6 py-8 text-white">
+            <h1 class="text-3xl font-bold tracking-tight mb-2">My Tasks</h1>
+            <p class="text-blue-100 text-sm" id="date-display">Today is a great day to get things done!</p>
+            
+            <!-- Statistics -->
+            <div class="mt-6 flex justify-between items-center text-sm font-medium">
+                <div>
+                    <span id="total-tasks-count" class="text-2xl font-bold">0</span>
+                    <span class="text-blue-200 block text-xs uppercase tracking-wider">Total</span>
+                </div>
+                <div class="text-right">
+                    <span id="completed-tasks-count" class="text-2xl font-bold">0</span>
+                    <span class="text-blue-200 block text-xs uppercase tracking-wider">Completed</span>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="mt-4 w-full bg-blue-800 rounded-full h-1.5 mb-1">
+                <div id="progress-bar" class="bg-white h-1.5 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="p-6 border-b border-gray-100 bg-gray-50">
+            <form id="todo-form" class="flex gap-3">
+                <input 
+                    type="text" 
+                    id="todo-input" 
+                    class="flex-1 rounded-lg border-gray-300 border px-4 py-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow shadow-sm" 
+                    placeholder="What needs to be done?"
+                    autocomplete="off"
+                >
+                <button 
+                    type="submit" 
+                    class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-5 py-3 font-medium transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 flex items-center justify-center"
+                    aria-label="Add Task"
+                >
+                    <i class="fas fa-plus"></i>
+                </button>
+            </form>
+            
+            <!-- Filters -->
+            <div class="flex gap-4 mt-4 text-sm font-medium text-gray-500">
+                <button class="filter-btn active text-blue-600" data-filter="all">All</button>
+                <button class="filter-btn hover:text-gray-800 transition-colors" data-filter="active">Active</button>
+                <button class="filter-btn hover:text-gray-800 transition-colors" data-filter="completed">Completed</button>
+            </div>
+        </div>
+
+        <!-- Task List Section -->
+        <div class="p-2 h-96 overflow-y-auto task-list bg-white" id="todo-list-container">
+            <ul id="todo-list" class="space-y-1">
+                <!-- Tasks will be injected here by JavaScript -->
+            </ul>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden flex flex-col items-center justify-center h-full text-center p-6 text-gray-500">
+                <i class="fas fa-clipboard-list text-4xl mb-3 text-gray-300"></i>
+                <p class="text-lg font-medium text-gray-700">No tasks yet</p>
+                <p class="text-sm mt-1">Add a task above to get started.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-between items-center text-sm text-gray-500">
+            <span id="items-left">0 items left</span>
+            <button id="clear-completed" class="hover:text-red-600 transition-colors hidden">Clear Completed</button>
+        </div>
+
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
